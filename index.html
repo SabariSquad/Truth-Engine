@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SS WOMENX – Truth Engine</title>
+
+<style>
+:root{
+  --bg:#0a0a12;
+  --glass:rgba(255,255,255,0.06);
+  --border:rgba(255,105,180,.28);
+  --pink:#ff4fa3;
+  --violet:#c77dff;
+  --text:#f5f6fa;
+  --muted:#b7b7c6;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 500px at top, #1b0a1f, transparent 60%),
+    linear-gradient(#0a0a12,#0a0a12);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+.container{
+  width:100%;
+  max-width:980px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid var(--border);
+  border-radius:24px;
+  backdrop-filter:blur(18px);
+  box-shadow:
+    0 0 40px rgba(255,79,163,.18),
+    inset 0 0 30px rgba(255,255,255,.03);
+  padding:42px;
+}
+
+.header{text-align:center;margin-bottom:34px}
+.header h1{
+  margin:0;
+  font-size:2.5rem;
+  letter-spacing:.4px;
+  background:linear-gradient(90deg,var(--pink),var(--violet));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.header p{margin-top:10px;color:var(--muted)}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+
+.item{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:16px 18px;
+  background:var(--glass);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  cursor:pointer;
+  transition:.25s ease;
+}
+.item:hover{
+  border-color:var(--pink);
+  box-shadow:0 0 18px rgba(255,79,163,.28);
+}
+.item input{
+  margin-top:3px;
+  transform:scale(1.25);
+  accent-color:var(--pink);
+}
+.item span{line-height:1.45}
+
+button{
+  margin-top:28px;
+  width:100%;
+  padding:16px;
+  border-radius:16px;
+  border:none;
+  cursor:pointer;
+  font-size:1.05rem;
+  font-weight:600;
+  color:#0a0a12;
+  background:linear-gradient(90deg,var(--pink),var(--violet));
+  box-shadow:0 0 28px rgba(255,79,163,.55);
+  transition:.2s ease;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 44px rgba(255,79,163,.8);
+}
+
+.results{
+  margin-top:38px;
+  display:none;
+  flex-direction:column;
+  gap:20px;
+}
+
+.card{
+  padding:24px;
+  border-radius:18px;
+  background:linear-gradient(
+    135deg,
+    rgba(255,79,163,.16),
+    rgba(199,125,255,.10)
+  );
+  border:1px solid var(--border);
+  animation:rise .5s ease forwards;
+}
+.card h3{
+  margin:0 0 8px;
+  color:#ffd1ea;
+  font-size:1.12rem;
+}
+.card p{margin:0;line-height:1.5}
+
+@keyframes rise{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:640px){
+  .container{padding:26px}
+  .header h1{font-size:1.95rem}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="header">
+    <h1>SS WOMENX – Truth Engine</h1>
+    <p>If something feels wrong, it probably is.</p>
+  </div>
+
+  <div class="grid">
+    <label class="item"><input type="checkbox" value="love"><span>He says this is love.</span></label>
+    <label class="item"><input type="checkbox" value="overthinking"><span>He says I am overthinking.</span></label>
+    <label class="item"><input type="checkbox" value="anger"><span>He blames me for his anger.</span></label>
+    <label class="item"><input type="checkbox" value="control"><span>He controls who I talk to.</span></label>
+    <label class="item"><input type="checkbox" value="apology"><span>He threatens me and apologizes later.</span></label>
+    <label class="item"><input type="checkbox" value="isolation"><span>He slowly cut me off from others.</span></label>
+    <label class="item"><input type="checkbox" value="normal"><span>He says this behavior is normal.</span></label>
+    <label class="item"><input type="checkbox" value="sacrifice"><span>He says I must adjust or sacrifice.</span></label>
+    <label class="item"><input type="checkbox" value="fear"><span>I feel scared to upset him.</span></label>
+    <label class="item"><input type="checkbox" value="doubt"><span>He makes me doubt my memory.</span></label>
+    <label class="item"><input type="checkbox" value="jealousy"><span>He says jealousy means care.</span></label>
+    <label class="item"><input type="checkbox" value="worth"><span>He says nobody else will accept me.</span></label>
+  </div>
+
+  <button onclick="reveal()">Reveal the Truth</button>
+
+  <div class="results" id="results"></div>
+</div>
+
+<script>
+const TRUTHS={
+  love:{t:"Love does not create fear.",d:"Fear is a control response, not an expression of care."},
+  overthinking:{t:"This is gaslighting.",d:"Making you doubt your reality is a manipulation tactic."},
+  anger:{t:"Anger is a choice.",d:"Responsibility lies with the person who chose harm."},
+  control:{t:"Control is not protection.",d:"Limiting your freedom removes your support system."},
+  apology:{t:"Cycles of harm are intentional.",d:"Apologies do not erase repeated threats."},
+  isolation:{t:"Isolation is a warning sign.",d:"Separation increases dependence and silence."},
+  normal:{t:"Harm is never normal.",d:"Pain should not be normalized to survive."},
+  sacrifice:{t:"Self-erasure is not compromise.",d:"Healthy relationships do not demand loss of self."},
+  fear:{t:"Fear is a signal.",d:"Your body recognizes danger before words do."},
+  doubt:{t:"Reality distortion is abuse.",d:"Consistent confusion is not misunderstanding."},
+  jealousy:{t:"Jealousy is not care.",d:"Possession and love are not the same."},
+  worth:{t:"Your value is not negotiable.",d:"Isolation narratives are meant to trap."}
+};
+
+function reveal(){
+  const res=document.getElementById("results");
+  res.innerHTML="";
+  const checked=document.querySelectorAll("input[type=checkbox]:checked");
+  if(!checked.length)return;
+  checked.forEach((c,i)=>{
+    const x=TRUTHS[c.value];
+    if(!x)return;
+    const card=document.createElement("div");
+    card.className="card";
+    card.style.animationDelay=`${i*.08}s`;
+    card.innerHTML=`<h3>${x.t}</h3><p>${x.d}</p>`;
+    res.appendChild(card);
+  });
+  res.style.display="flex";
+}
+</script>
+</body>
+</html>
